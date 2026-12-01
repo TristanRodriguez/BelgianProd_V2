@@ -1,0 +1,27 @@
+<h1>BelgianProd - Film</h1>
+
+{% for movie in movies %}
+
+    <article>
+        <h2>{{ movie.title }}</h2>
+
+        <p>{{ movie.description }}</p>
+
+        <p><strong>Catégorie :</strong> {{ movie.category.name }}</p>
+
+        <h3>Acteurs</h3>
+
+        <ul>
+            {% for actor in movie.actors %}
+                <li>{{ actor.firstname }}  {{ actor.lastname }}</li>
+            {% else %}
+                <li>Aucun acteur renseigné.</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <hr>
+
+{% else %}
+    <p>Aucun film disponible.</p>
+{% endfor %}

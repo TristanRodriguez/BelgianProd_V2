@@ -18,4 +18,14 @@ final class MovieController extends AbstractController
             'movies' => $movies
         ]);
     }
+
+    #[Route('/movie/{id}', name: 'app_movie_show')]
+    public function show(int $id, MovieRepository $movieRepository): Response
+    {
+        $movie = $movieRepository->find($id);
+
+        return $this->render('movie/show.html.twig', [
+            'movie' => $movie
+        ]);
+    }
 }
