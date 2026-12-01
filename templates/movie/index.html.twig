@@ -1,27 +1,43 @@
-<h1>BelgianProd - Catalogue de films</h1>
+{% extends 'base.html.twig' %}
 
-{% for movie in movies %}
+{% block body %}
 
-    <article>
-        <h2>{{ movie.title }}</h2>
+    <h1>BelgianProd - Catalogue de films</h1>
 
-        <p>{{ movie.description }}</p>
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
 
-        <p><strong>Catégorie :</strong> {{ movie.category.name }}</p>
+    {% for movie in movies %}
 
-        <h3>Acteurs</h3>
+        <article>
+            <h2>{{ movie.title }}</h2>
 
-        <ul>
-            {% for actor in movie.actors %}
-                <li>{{ actor.firstname }}  {{ actor.lastname }}</li>
-            {% else %}
-                <li>Aucun acteur renseigné.</li>
-            {% endfor %}
-        </ul>
-    </article>
+            <p>{{ movie.description }}</p>
 
-    <hr>
+            <p><strong>Catégorie :</strong> {{ movie.category.name }}</p>
 
-{% else %}
-    <p>Aucun film disponible.</p>
-{% endfor %}
+            <h3>Acteurs</h3>
+
+            <ul>
+                {% for actor in movie.actors %}
+                    <li>{{ actor.firstname }} {{ actor.lastname }}</li>
+                {% else %}
+                    <li>Aucun acteur renseigné.</li>
+                {% endfor %}
+            </ul>
+
+            <a href="{{ path('app_movie_show', {id: movie.id}) }}">
+                Fiche détaillée
+            </a>
+        </article>
+
+        <hr>
+
+    {% else %}
+        <p>Aucun film disponible.</p>
+    {% endfor %}
+
+{% endblock %}
