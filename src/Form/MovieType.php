@@ -33,7 +33,7 @@ class MovieType extends AbstractType
                     return $actor->getFirstname() . ' ' . $actor->getLastname();
                 },
                 'multiple' => true,
-                'expanded' => true,
+                'expanded' => false,
                 'required' => false,
             ]);
 

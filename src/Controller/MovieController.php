@@ -86,7 +86,7 @@ final class MovieController extends AbstractController
                 ]);
             }
 
-            return $this->render('movie/index.html.twig', [
+            return $this->render('movie/edit.html.twig', [
                 'form' => $form,
                 'movie' => $movie
             ]);

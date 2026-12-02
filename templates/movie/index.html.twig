@@ -13,7 +13,7 @@
     {% for movie in movies %}
 
         <article>
-            <h2>{{ movie.title }}</h2>
+            <h2>{{ movie.title|capitalize }}</h2>   {# |capitalize = mettre la première lettre en majuscule #}
 
             <p>{{ movie.description }}</p>
 
