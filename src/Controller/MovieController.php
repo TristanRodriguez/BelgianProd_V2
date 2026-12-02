@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class MovieController extends AbstractController
 {
-    #[Route('/movie', name: 'app_movie')]
+    #[Route('/movie', name: 'app_movie', methods: ['GET'])]
     public function index(MovieRepository $movieRepository): Response
     {
         $movies = $movieRepository->findAll();
@@ -23,7 +23,7 @@ final class MovieController extends AbstractController
         ]);
     }
 
-    #[Route('/movie/{id<\d+>}', name: 'app_movie_show')]     // /movie/{id<\d+>}  le \d+ signifie que le paramètre doit contenir un ou plusieurs chiffres
+    #[Route('/movie/{id<\d+>}', name: 'app_movie_show', methods: ['GET'])]     // /movie/{id<\d+>}  le \d+ signifie que le paramètre doit contenir un ou plusieurs chiffres
     public function show(int $id, MovieRepository $movieRepository): Response
     {
         $movie = $movieRepository->find($id);
@@ -37,7 +37,7 @@ final class MovieController extends AbstractController
         ]);
     }
 
-    #[Route('/movie/create', name: 'app_movie_create')]
+    #[Route('/movie/create', name: 'app_movie_create', methods: ['GET', 'POST'])]
     public function create(Request $request, EntityManagerInterface $manager): Response
     {
         $movie = new Movie();
