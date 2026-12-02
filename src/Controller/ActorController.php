@@ -51,7 +51,7 @@ final class ActorController extends AbstractController
             $manager->persist($actor); 
             $manager->flush(); 
 
-            $this->addFlash('success', 'Le film a bien été ajouté !');  // message alerte
+            $this->addFlash('success', 'L\'acteur a bien été ajouté !');  // message alerte
             
             return $this->redirectToRoute('app_movie');     // retour à la page d'acceuil
         }

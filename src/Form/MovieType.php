@@ -22,19 +22,41 @@ class MovieType extends AbstractType
             ->add('category', EntityType::class, [
                 'class' => Category::class,
                 'choice_label' => 'name',
-            ])
-            ->add('actors', EntityType::class, [
+            ]);
+
+        if ($options['edit_mode']) {
+
+            // Sélectionner des acteurs existants
+            $builder->add('actors', EntityType::class, [
                 'class' => Actor::class,
-                'choice_label' => 'lastname',
+                'choice_label' => function (Actor $actor) {
+                    return $actor->getFirstname() . ' ' . $actor->getLastname();
+                },
                 'multiple' => true,
-            ])
-        ;
+                'expanded' => true,
+                'required' => false,
+            ]);
+
+        } else {
+
+            // Ajouter de nouveaux acteurs
+            $builder->add('actors', CollectionType::class, [
+                'entry_type' => ActorType::class,
+                'entry_options' => [
+                    'label' => false,
+                ],
+                'allow_add' => true,
+                'allow_delete' => true,
+                'by_reference' => false,
+            ]);
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Movie::class,
+            'edit_mode' => false,
         ]);
     }
 }

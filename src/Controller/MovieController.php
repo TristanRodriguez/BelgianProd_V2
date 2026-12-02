@@ -60,4 +60,35 @@ final class MovieController extends AbstractController
             'form' => $form
         ]);
     }
-}
+
+    #[Route('/movie/{id<\d+>}/edit', name: 'app_movie_edit', methods: ['GET', 'POST'])]
+        public function edit(int $id, Request $request, MovieRepository $movieRepository, EntityManagerInterface $manager): Response
+        {
+            $movie = $movieRepository->find($id);
+
+            if (!$movie) {
+                throw $this->createNotFoundException('Film introuvable');
+            }
+
+            $form = $this->createForm(MovieType::class, $movie, [
+                'edit_mode' => true,
+            ]);
+
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                $manager->flush();
+
+                $this->addFlash('success', 'Le film a bien été modifié !');
+
+                return $this->redirectToRoute('app_movie_show', [
+                    'id' => $movie->getId()
+                ]);
+            }
+
+            return $this->render('movie/index.html.twig', [
+                'form' => $form,
+                'movie' => $movie
+            ]);
+        }
+        }

@@ -1,0 +1,29 @@
+ 
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <div class="container mt-4">
+
+        <h1>BelgianProd - Modifier un film</h1>
+
+        {{ form_start(form) }}
+
+            {{ form_row(form.title) }}
+            {{ form_row(form.description) }}
+            {{ form_row(form.category) }}
+            {{ form_row(form.actors) }}
+
+            <button type="submit" class="btn btn-primary">
+                Enregistrer les modifications
+            </button>
+
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_movie_show', {id: movie.id}) }}">
+            Annuler
+        </a>
+
+    </div>
+
+{% endblock %}

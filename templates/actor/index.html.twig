@@ -4,6 +4,13 @@
 <div class="container">
     <h1>BelgianProd - Liste des acteurs</h1>
 
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+
     <article>
         <h3>Acteurs</h3>
         <ul>
